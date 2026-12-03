@@ -1,0 +1,67 @@
+{
+  "name": "dsh-workspace-handler",
+  "version": "0.2.0",
+  "description": "Directory access gate for DeepSeek Harness: per-directory read / read-write / read-write-delete grants, global defaults with per-workspace overrides, default-deny for unconfigured paths, in-app panel and audit logs.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "access-control",
+    "permissions",
+    "workspace",
+    "gate",
+    "security",
+    "audit"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "test": "node --test --experimental-test-isolation=none test/core.test.mjs test/service.test.mjs test/toolgate.test.mjs test/delete-log.test.mjs test/integration.test.mjs",
+    "check": "node --check index.js && node --check client.js && node --check lib/audit.js && node --check lib/delete-log.js && node --check lib/levels.js && node --check lib/paths.js && node --check lib/service.js && node --check lib/session-label.js && node --check lib/store.js && node --check lib/toolgate.js && node --check lib/workspaces.js && node --check lib/wsgate-tools.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "aimhabo <475774825@qq.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aimhabo/dsh-workspace-handler.git"
+  },
+  "homepage": "https://github.com/aimhabo/dsh-workspace-handler#readme",
+  "bugs": {
+    "url": "https://github.com/aimhabo/dsh-workspace-handler/issues"
+  }
+}

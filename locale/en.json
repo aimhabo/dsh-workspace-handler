@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Workspace gate",
+    "description": "Per-directory access grants with three levels (read / read-write / read-write-delete). Global grants are inherited by every workspace; a workspace's own grants override overlapping directories. Unconfigured paths are denied. Paste an absolute path or use the directory picker; changes apply immediately and are audited."
+  }
+}

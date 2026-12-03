@@ -1,0 +1,13 @@
+# dsh-workspace-handler bundle patch
+#
+# 宿主半：本机 HTTP 路由 /__dsh-workspace-handler/*（状态 / 授权条目 / 工作区 / 开关 /
+#   目录选择器 / 判定干跑 / 审计 / 删除日志），另挂 ctx.tools.guard 工具执行门
+#   与 3 个只读模型工具（wsgate_status / wsgate_check / wsgate_log）。
+# 客户端半：经 package.json 的 dsh.client 声明，挂侧栏「门禁」入口与主区整页。
+#
+# 组装方式：在 profile 里安装本 bundle（plugin_manager install_bundle 或
+# "dsh plugin add dsh-workspace-handler"），或手动在 profile 的 dsh.profile.bundles 里加本包名。
+
+- insert:
+    - id: workspace-handler
+      name: 'dsh-workspace-handler'
